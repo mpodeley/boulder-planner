@@ -31,3 +31,14 @@ export const angleAt = (a: Vec2, b: Vec2, c: Vec2): number => {
   const cos = dot(u, v) / (len(u) * len(v) + 1e-9)
   return Math.acos(Math.max(-1, Math.min(1, cos)))
 }
+
+// Distancia perpendicular del punto p a la recta que pasa por a y b.
+// Si a y b coinciden, degenera a la distancia punto-punto.
+export const perpDistanceToLine = (p: Vec2, a: Vec2, b: Vec2): number => {
+  const ab = sub(b, a)
+  const l = len(ab)
+  if (l < 1e-9) return dist(p, a)
+  const ap = sub(p, a)
+  // |ab × ap| / |ab|  (módulo del producto cruz 2D)
+  return Math.abs(ab.x * ap.y - ab.y * ap.x) / l
+}

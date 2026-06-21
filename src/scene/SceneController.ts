@@ -19,6 +19,8 @@ export interface BalanceInfo {
   barnDoor: boolean
   withinBase: boolean
   contactCount: number
+  frictionFactor: number
+  leverArmM: number
 }
 
 const LIMB_OF_JOINT: Partial<Record<JointName, Limb>> = {
@@ -302,7 +304,7 @@ export class SceneController {
     const out: ContactPoint[] = []
     for (const c of contacts) {
       const hold = holds.find((h) => h.id === c.holdId)
-      if (hold) out.push({ pos: hold.pos, limb: c.limb })
+      if (hold) out.push({ pos: hold.pos, limb: c.limb, type: hold.type })
     }
     return out
   }
@@ -376,13 +378,16 @@ export class SceneController {
       barnDoor: bal.barnDoor,
       withinBase: bal.withinBase,
       contactCount: cps.length,
+      frictionFactor: bal.frictionFactor,
+      leverArmM: bal.leverArmM,
     }
     if (
       !this.lastBalance ||
       info.score !== this.lastBalance.score ||
       info.barnDoor !== this.lastBalance.barnDoor ||
       info.withinBase !== this.lastBalance.withinBase ||
-      info.contactCount !== this.lastBalance.contactCount
+      info.contactCount !== this.lastBalance.contactCount ||
+      info.frictionFactor !== this.lastBalance.frictionFactor
     ) {
       this.lastBalance = info
       this.onBalance?.(info)

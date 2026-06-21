@@ -18,7 +18,12 @@ export function StabilityBadge({ info }: { info: BalanceInfo | null }) {
       <div className="hint">
         {info?.contactCount ?? 0} contacto(s) · {info?.withinBase ? 'COM sobre apoyo' : 'COM fuera de apoyo'}
       </div>
-      {info?.barnDoor && <div className="warn">⚠️ Riesgo de barn-door</div>}
+      {info && info.frictionFactor > 0 && info.frictionFactor < 0.65 && (
+        <div className="warn">⚠️ Presa con poca fricción</div>
+      )}
+      {info?.barnDoor && (
+        <div className="warn">⚠️ Riesgo de barn-door ({(info.leverArmM * 100).toFixed(0)} cm)</div>
+      )}
     </div>
   )
 }
